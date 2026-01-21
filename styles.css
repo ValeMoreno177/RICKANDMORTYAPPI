@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+body {
+  font-family: Verdana, sans-serif;
+  background-color: #08949e;
+}
+
+/* Ocultar vistas */
+.invisible {
+  display: none;
+}
+
+/* HEADER */
+header {
+  padding: 15px;
+  background: #222;
+  color: white;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+header input {
+  padding: 6px;
+}
+
+header button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* CONTENEDOR DE TARJETAS */
+.container {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* ====== EFECTO FLIP ====== */
+
+.card {
+  perspective: 1000px;
+  height: 320px;
+}
+
+/* contenedor interno */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+/* al pasar el cursor */
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* caras */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* frente */
+.card-front {
+  background: white;
+}
+
+.card-front img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* atrás */
+.card-back {
+  background: #222;
+  color: white;
+  transform: rotateY(180deg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* DETALLES */
+.details {
+  padding: 20px;
+}
+
+.details img {
+  width: 300px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+.details p {
+  margin: 6px 0;
+}
+
+/* BOTÓN REGRESAR */
+#btnBack {
+  margin-top: 15px;
+  padding: 8px 14px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#btnBack:hover {
+  background: #000;
+}
+
+#btnSearch{
+	background: #158f64;
+  	color: white;
+  	border: none;
+  	border-radius: 6px;
+}
+
+#inputSearch {
+  background-color: #89c4a8;
+  color: #222;                /* texto oscuro (lo que escribes) */
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  width: 200px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+/* efecto al enfocar */
+#inputSearch:focus {
+  box-shadow: 0 0 0 2px #00ff9d;
+}
+
+/* placeholder */
+#inputSearch::placeholder {
+  color: #888;
+}
+
+#inputSearch:focus {
+  width: 260px;
+}
